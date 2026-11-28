@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.mido.lamma'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.mido.lamma'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        fixed {
+            storeFile file('../keystore/lamma.jks')
+            storePassword 'REDACTED'
+            keyAlias 'lamma'
+            keyPassword 'REDACTED'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            signingConfig signingConfigs.fixed
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

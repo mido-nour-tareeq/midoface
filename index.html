@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1877f2">
+<title>ميدو فيس</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="splash"><img src="icon-512.png" alt=""><h1>ميدو فيس</h1></section>
+<main id="auth" hidden>
+  <div class="card center">
+    <img class="logo" src="icon-192.png" alt="">
+    <h2>ميدو فيس</h2>
+    <p class="hint">شارك لحظاتك وصورك مع الناس</p>
+    <button id="google" class="gbtn" type="button">الدخول بحساب جوجل</button>
+    <p id="msg" class="msg"></p>
+    <p class="hint small">بالدخول إنت موافق على <a href="privacy.html" target="_blank">الخصوصية والقواعد</a></p>
+  </div>
+</main>
+<div id="shell" hidden>
+  <header class="top"><b>ميدو فيس</b><span id="topBtns"></span></header>
+  <main id="view"></main>
+  <nav class="bar">
+    <button data-go="feed">🏠<small>الرئيسية</small></button>
+    <button data-go="friends">👥<small>الأصدقاء</small></button>
+    <button data-go="new">➕<small>منشور</small></button>
+    <button data-go="me">👤<small>حسابي</small></button>
+    <button data-go="admin" id="adminBtn" hidden>🛡️<small>الإدارة</small></button>
+  </nav>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
