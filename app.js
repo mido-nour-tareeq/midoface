@@ -209,7 +209,7 @@
       .then(r => alert(r.ok ? 'وصل البلاغ، شكرا' : 'حصلت مشكلة'));
   }
 
-  const SEL = 'id,user_id,body,image_path,image_url,created_at,profiles(name,avatar_url),likes(count),comments(count)';
+  const SEL = 'id,user_id,body,image_path,image_url,created_at,profiles!posts_user_id_fkey(name,avatar_url),likes(count),comments(count)';
   async function withLiked(rows) {
     if (!rows.length) return rows;
     const r = await api('/rest/v1/likes?select=post_id&user_id=eq.' + uid() + '&post_id=in.(' + rows.map(x => x.id).join(',') + ')');
@@ -270,7 +270,7 @@
     const send = h('button', { class: 'btn', text: 'إرسال' });
     const list = h('div');
     const load = async () => {
-      const c = await api('/rest/v1/comments?select=id,user_id,body,created_at,profiles(name,avatar_url)&post_id=eq.' + id + '&order=created_at.asc&limit=200');
+      const c = await api('/rest/v1/comments?select=id,user_id,body,created_at,profiles!comments_user_id_fkey(name,avatar_url)&post_id=eq.' + id + '&order=created_at.asc&limit=200');
       list.innerHTML = '';
       (c.ok ? await c.json() : []).filter(x => !BL.has(x.user_id)).forEach(x => {
         const mine = x.user_id === uid();
@@ -350,7 +350,7 @@
   }
 
   async function adminView() {
-    const r = await api('/rest/v1/reports?select=id,reason,created_at,post_id,comment_id,posts(id,user_id,body,image_url,profiles(name)),comments(id,user_id,body,profiles(name))&order=created_at.desc&limit=50');
+    const r = await api('/rest/v1/reports?select=id,reason,created_at,post_id,comment_id,posts(id,user_id,body,image_url,profiles!posts_user_id_fkey(name)),comments(id,user_id,body,profiles!comments_user_id_fkey(name))&order=created_at.desc&limit=50');
     const rows = r.ok ? await r.json() : [];
     view.append(h('h3', { text: 'البلاغات (' + rows.length + ')' }));
     if (!rows.length) view.append(h('p', { class: 'hint', text: 'مفيش بلاغات.' }));

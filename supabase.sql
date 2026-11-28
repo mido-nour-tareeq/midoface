@@ -89,3 +89,6 @@ create policy "fr accept" on public.friendships for update to authenticated usin
 create policy "fr delete" on public.friendships for delete to authenticated using (auth.uid() in (requester_id,addressee_id));
 revoke update on public.friendships from authenticated, anon;
 grant update (status) on public.friendships to authenticated;
+-- new Supabase projects don't auto-grant table access
+grant select on public.profiles to authenticated;
+grant select, insert, delete on public.posts, public.likes, public.comments, public.blocks, public.reports, public.friendships to authenticated;
